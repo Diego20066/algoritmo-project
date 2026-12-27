@@ -122,7 +122,7 @@ function calcuSum() {
   const numerosStr = document.getElementById("numeros").value;
   const respuesta = document.getElementById("resp");
 
-  const numeros = numerosStr;
+  const numeros = numerosStr.replace(/\D/g, ""); // solo dígitos
 
   // Inicializar variables para la suma y el conteo
   let suma = 0;
@@ -163,6 +163,8 @@ function calcuPromPar() {
   if (conteo > 0) {
     promedio = suma / conteo;
     respuesta.innerHTML = `El Promedio de los números pares es de: ${promedio.toFixed(2)}`;
+  } else {
+    respuesta.innerHTML = "No ingresaste números pares.";
   }
 }
 

@@ -43,7 +43,7 @@ function comparaFrase() {
 
   if(frase1 == frase2){
     respuesta.innerHTML = "Las frases ingresadas son iguales"
-  }else if(frase1<frase2){
+  }else if(frase1>frase2){
    respuesta.innerHTML = `${frase1} **ES MAYOR QUE** ${frase2}`
   } else{
   respuesta.innerHTML = `${frase2} **ES MAYOR QUE** ${frase1}`
@@ -66,7 +66,6 @@ function codigoASCCI(){
 }
 
 function invertirCad() {
-  debugger
   const frase = document.getElementById("frase").value;
   const respuesta = document.getElementById("resp");
   lon = frase.length - 1
@@ -81,7 +80,6 @@ function invertirCad() {
 }
 
 function contVoc() {
-  debugger
   const frase = document.getElementById("frase").value;
   const respuesta = document.getElementById("resp");
   lon = frase.length
@@ -103,7 +101,6 @@ function contVoc() {
   respuesta.innerHTML = `El numero de vocales es : ${acum}`
 }
 function contLet() {
-  debugger
   const frase = document.getElementById("frase").value;
   const respuesta = document.getElementById("resp");
   lon = frase.length
@@ -126,7 +123,6 @@ function contLet() {
 }
 
 function contDig() {
-  debugger
   const frase = document.getElementById("frase").value;
   const respuesta = document.getElementById("resp");
   lon = frase.length
@@ -138,7 +134,7 @@ function contDig() {
   while (cont<lon){
     num=frase[cont]
 
-    if (num>0 && num<9){
+    if (num>='0' && num<='9'){
       acum=acum+1
     }
     cont=cont+1
@@ -149,7 +145,6 @@ function contDig() {
 }
 
 function contSig() {
-  debugger
   const texto = document.getElementById("texto").value;
   const respuesta = document.getElementById("resp");
   lon = texto.length
@@ -172,23 +167,10 @@ function contSig() {
 }
 
 function conPalabra() {
-  debugger
   const texto = document.getElementById("texto").value.trim();
   const respuesta = document.getElementById("resp");
-  lon = texto.length
-
-  let cont=0
-  let acum=1
-  let palabra=""
-
-  while (cont<lon){
-    palabra=texto[cont]
-
-    if (palabra ==' '){
-      acum=acum+1
-    }
-    cont=cont+1
-  }
+  // Varios espacios seguidos cuentan como una sola separación
+  const acum = texto === "" ? 0 : texto.split(/\s+/).length
 
 
   respuesta.innerHTML = `El numero de palabras es : ${acum}`

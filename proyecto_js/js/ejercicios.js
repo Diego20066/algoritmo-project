@@ -9,31 +9,19 @@ function calcuPromPar() {
       if ( numeros[i] % 2 ===0){
         suma += numeros[i];
         conteo++;
-  
+      }
     }
-  }
+
+    respuesta.innerHTML = conteo > 0
+      ? `El Promedio de los números pares es de: ${(suma / conteo).toFixed(2)}`
+      : "No ingresaste números pares.";
 }
 
 // ejercicio 2
 function conPalabra() {
-    debugger
     const texto = document.getElementById("texto").value.trim();
     const respuesta = document.getElementById("resp");
-    lon = texto.length
-  
-    let cont=0
-    let acum=1
-    let palabra=""
-  
-    while (cont<lon){
-      palabra=texto[cont]
-  
-      if (palabra ==' '){
-        acum=acum+1
-      }
-      cont=cont+1
-    }
-  
+    const acum = texto === "" ? 0 : texto.split(/\s+/).length
   
     respuesta.innerHTML = ` El numero de palabras es : ${acum} `
 }
